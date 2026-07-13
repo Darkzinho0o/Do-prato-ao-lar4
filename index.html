@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<meta name="theme-color" content="#5E8C61"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Do Prato ao Lar"/>
+<meta name="description" content="Iniciativa social que transforma o excedente das refeições escolares em marmitas para alunos em situação de vulnerabilidade."/>
+<title>Do Prato ao Lar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="showPage('home')">
+    <img src="OIP.jpg" alt="Do Prato ao Lar" style="height:48px;width:48px;object-fit:cover;border-radius:50%;border:2px solid var(--sage);background:var(--cream);"/>
+    <div class="logo-text">Do Prato ao Lar <span>Iniciativa Social</span></div>
+  </div>
+  <nav>
+    <a onclick="showPage('projeto')">Sobre o Projeto</a>
+    <a onclick="showPage('home'); scrollToId('como-funciona')">Como Funciona</a>
+    <a onclick="showPage('home'); scrollToId('pontos')">Onde Retirar</a>
+    <a class="btn-nav-escola" onclick="showPage('escola')">🏫 Cadastrar Escola</a>
+    <a class="btn-nav" onclick="showPage('painel-login')" style="background:var(--navy);margin-left:0.2rem" title="Acesso restrito">🔐 Painel</a>
+    <a class="btn-nav" onclick="showPage('login')">Entrar</a>
+  </nav>
+  <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('projeto'); closeMobileNav()">Sobre o Projeto</a>
+  <a onclick="showPage('home'); closeMobileNav(); scrollToId('como-funciona')">Como Funciona</a>
+  <a onclick="showPage('home'); closeMobileNav(); scrollToId('pontos')">Onde Retirar</a>
+  <a class="mobile-escola" onclick="showPage('escola'); closeMobileNav()">🏫 Cadastrar Escola</a>
+  <a onclick="showPage('painel-login'); closeMobileNav()" style="color:var(--navy);font-weight:700">🔐 Painel da Escola</a>
+  <a onclick="showPage('login'); closeMobileNav()">Entrar</a>
+  <a onclick="showPage('cadastro'); closeMobileNav()">Criar Conta (Família)</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast green" id="toast"></div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="alert-banner">
+    ⚠️ <strong>Atenção:</strong> Este site será ativado após a aprovação do Projeto de Lei regulamentador.
+    <span style="color:rgba(255,255,255,0.7); margin-left:0.3rem;">Cadastre-se para ser notificado!</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">🌿 Iniciativa Social Escolar</span>
+        <h1>Nenhuma refeição boa deve ser <em>desperdiçada</em></h1>
+        <p>As refeições preparadas pela escola e não consumidas são transformadas em marmitas e entregues <strong>exclusivamente a alunos em situação de vulnerabilidade</strong> — com dignidade, cuidado e responsabilidade.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('cadastro')">🍽️ Quero Receber Marmitas</button>
+          <button class="btn-secondary" onclick="showPage('projeto')">Saiba mais</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="stat-card accent tall" style="align-items:center;justify-content:center;gap:1rem">
+          <img src="OIP.jpg" alt="Do Prato ao Lar" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,0.4);box-shadow:0 4px 20px rgba(0,0,0,0.15);"/>
+          <div class="stat-num" style="font-size:1.2rem">Famílias</div>
+          <div class="stat-label">Cadastradas receberão marmitas em breve</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🍱</div>
+          <div class="stat-num">0%</div>
+          <div class="stat-label">Desperdício de alimentos adequados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏫</div>
+          <div class="stat-num">+0</div>
+          <div class="stat-label">Escolas participantes cadastradas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE (resumo) -->
+  <section class="about-section" id="sobre">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Sobre o Projeto</div>
+        <h2 class="section-title">Da cozinha da escola direto para o lar do aluno</h2>
+        <p class="section-sub">O Do Prato ao Lar nasce de uma ideia simples e poderosa: aproveitar o que seria descartado para alimentar quem mais precisa — dentro da própria escola.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Diariamente, escolas públicas preparam refeições em grande quantidade. Parte do que é produzido acaba sem ser consumido — alimentos de qualidade, preparados com cuidado, que poderiam fazer toda a diferença.</p>
+          <p>O projeto <strong>Do Prato ao Lar</strong> organiza esse excedente em marmitas distribuídas <strong>exclusivamente a alunos da própria escola que se encontram em situação de vulnerabilidade social</strong>. A comida vem da escola e chega até a família desse aluno.</p>
+          <div class="about-pills">
+            <span class="pill">🏫 Comida da própria escola</span>
+            <span class="pill">👦 Exclusivo para alunos</span>
+            <span class="pill">📋 Regulamentado por PL</span>
+            <span class="pill">🌱 Sustentável</span>
+          </div>
+          <div style="margin-top:1.5rem">
+            <button class="btn-secondary" onclick="showPage('projeto')" style="font-size:0.88rem; padding:0.6rem 1.2rem">Ler mais sobre o projeto →</button>
+          </div>
+        </div>
+        <div class="about-image-block reveal">
+          <div class="big-emoji">🏫🍱🏠</div>
+          <p><strong>Apenas alunos matriculados</strong> na escola e identificados em situação de vulnerabilidade social são elegíveis. A alimentação é fornecida integralmente pela escola, sem custos para a família.</p>
+          <div class="about-pills" style="justify-content:center">
+            <span class="pill">Escola → Aluno em vulnerabilidade → Lar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how-section" id="como-funciona">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Como Funciona</div>
+        <h2 class="section-title">Quatro etapas, uma corrente de cuidado</h2>
+        <p class="section-sub">Um processo simples, seguro e organizado do preparo até a mesa da família.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal" data-step="1">
+          <div class="step-icon">🔍</div>
+          <h3>Separação segura</h3>
+          <p>As sobras adequadas para consumo são avaliadas e separadas com todos os cuidados de higiene e segurança alimentar.</p>
+          <div class="step-check">✓</div>
+        </div>
+        <div class="step-card reveal" data-step="2">
+          <div class="step-icon">📦</div>
+          <h3>Organização em marmitas</h3>
+          <p>As refeições são embaladas em marmitas identificadas, respeitando normas sanitárias para conservação e transporte.</p>
+          <div class="step-check">✓</div>
+        </div>
+        <div class="step-card reveal" data-step="3">
+          <div class="step-icon">🏠</div>
+          <h3>Entrega ao aluno</h3>
+          <p>As marmitas são entregues <strong>exclusivamente a alunos matriculados</strong> cadastrados no programa por situação de vulnerabilidade social.</p>
+          <div class="step-check">✓</div>
+        </div>
+        <div class="step-card reveal" data-step="4">
+          <div class="step-icon">🏫</div>
+          <h3>Retirada na escola</h3>
+          <p>A família retira a marmita na <strong>própria escola do aluno</strong> ou, se necessário, em uma escola da rede vizinha. Não há outros pontos.</p>
+          <div class="step-check">✓</div>
+        </div>
+      </div>
+
+      <!-- COMO USAR O SITE -->
+      <div style="margin-top:4rem">
+        <div class="reveal">
+          <div class="section-eyebrow">Como usar este site</div>
+          <h2 class="section-title">Tudo que você precisa fazer aqui</h2>
+          <p class="section-sub">O site tem três caminhos, dependendo de quem você é. Veja qual é o seu:</p>
+        </div>
+        <div class="usar-grid" style="margin-top:2rem">
+          <div class="usar-card reveal">
+            <div class="usar-icon">👨‍👩‍👧</div>
+            <div class="usar-num">1</div>
+            <h3>Sou família de aluno</h3>
+            <p>Clique em <strong>"Quero Receber Marmitas"</strong> ou no menu <strong>"Criar Conta"</strong>, preencha o formulário com os dados do aluno e aguarde a ativação.</p>
+          </div>
+          <div class="usar-card reveal">
+            <div class="usar-icon">🏫</div>
+            <div class="usar-num">2</div>
+            <h3>Sou escola</h3>
+            <p>Clique no botão laranja <strong>"Cadastrar Escola"</strong> no menu superior e preencha os dados da instituição para participar do programa.</p>
+          </div>
+          <div class="usar-card reveal">
+            <div class="usar-icon">🔑</div>
+            <div class="usar-num">3</div>
+            <h3>Já tenho cadastro</h3>
+            <p>Clique em <strong>"Entrar"</strong> no menu superior, informe seu e-mail e senha para acessar sua área e acompanhar seu cadastro.</p>
+          </div>
+        </div>
+        <div class="usar-cta reveal">
+          <button class="btn-primary" onclick="showPage('cadastro')" style="margin-right:0.8rem">👨‍👩‍👧 Cadastrar Família</button>
+          <button class="btn-secondary" onclick="showPage('escola')" style="border-color:var(--orange);color:var(--orange)" onmouseover="this.style.background='var(--orange)';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='var(--orange)'">🏫 Cadastrar Escola</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONDE RETIRAR -->
+  <section class="pickup-section" id="pontos">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Onde Retirar</div>
+        <h2 class="section-title">A retirada acontece na escola</h2>
+        <p class="section-sub">As marmitas são disponibilizadas <strong style="color:var(--orange)">exclusivamente nas dependências escolares</strong> — na própria escola do aluno ou, quando necessário, em uma escola da rede vizinha.</p>
+      </div>
+      <div class="pickup-grid">
+        <div class="pickup-card reveal">
+          <div class="pick-icon">🏫</div>
+          <h3>Escola do Aluno</h3>
+          <p>A retirada é feita diretamente na escola onde o aluno está matriculado, no horário combinado com a equipe escolar.</p>
+        </div>
+        <div class="pickup-card reveal">
+          <div class="pick-icon">🏫📍</div>
+          <h3>Escola Vizinha</h3>
+          <p>Quando necessário, a marmita poderá ser retirada em outra escola da rede municipal ou estadual próxima à residência do aluno.</p>
+        </div>
+      </div>
+
+      <!-- MAPA -->
+      <div class="map-container reveal" style="margin-top:2.5rem">
+        <div class="map-header">
+          <span style="font-size:1.2rem">📍</span>
+          <div>
+            <span>Encontre a escola mais próxima</span>
+            <small>Pesquise pelo nome ou endereço da escola do aluno para ver sua localização</small>
+          </div>
+        </div>
+        <div class="map-search">
+          <input type="text" id="map-search-input" placeholder="Ex: E.E. Prof. João da Silva ou nome do bairro..." onkeydown="if(event.key==='Enter') buscarNoMapa()"/>
+          <button onclick="buscarNoMapa()">🔍 Buscar</button>
+        </div>
+        <iframe id="map-frame" class="map-frame"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14681020!2d-48.0!3d-15.78!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDQ2JzQ4LjAiUyA0OMKwMDAnMDAuMCJX!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-tip">
+          <span>💡</span>
+          <p>Digite o nome da escola cadastrada no programa para visualizar o endereço exato no mapa. A retirada ocorre <strong style="color:rgba(255,255,255,0.85)">exclusivamente no local da escola</strong> — não há outros pontos de distribuição.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:1.5rem; background:rgba(244,162,97,0.12); border:1px solid rgba(244,162,97,0.3); border-radius:14px; padding:1.2rem 1.6rem; display:flex; align-items:flex-start; gap:0.8rem; max-width:700px;">
+        <span style="font-size:1.4rem; flex-shrink:0">⚠️</span>
+        <p style="color:rgba(255,255,255,0.85); font-size:0.88rem; line-height:1.7; margin:0">
+          <strong style="color:var(--orange)">Importante:</strong> A retirada das marmitas <strong>não ocorre em outros locais</strong> como centros comunitários, igrejas ou praças. O alimento é fornecido pela escola e permanece sob sua responsabilidade até a entrega.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFICAÇÕES -->
+  <section class="notif-section">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Fique por dentro</div>
+        <h2 class="section-title">Receba avisos de distribuição</h2>
+      </div>
+      <div class="notif-box reveal">
+        <span class="bell">🔔</span>
+        <h3>Notificações de Marmitas</h3>
+        <p>Ative as notificações e seja avisado sempre que houver uma nova distribuição de marmitas na escola do seu filho.</p>
+        <button class="btn-primary" onclick="requestNotification()" id="notif-btn" style="width:100%; justify-content:center">
+          🔔 Ativar Notificações
+        </button>
+        <div id="notif-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo" onclick="showPage('home')" style="margin-bottom:0.8rem">
+            <img src="OIP.jpg" alt="Do Prato ao Lar" style="height:44px;width:44px;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,0.3);background:var(--cream);"/>
+            <div class="logo-text" style="color:white">Do Prato ao Lar <span>Iniciativa Social</span></div>
+          </div>
+          <p>Transformando o excedente das refeições escolares em dignidade e alimentação para alunos em situação de vulnerabilidade.</p>
+          <div style="margin-top:1rem"><span class="pl-badge">⚖️ Aguardando aprovação do PL</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a onclick="showPage('projeto')">Sobre o Projeto</a>
+          <a onclick="showPage('home'); scrollToId('como-funciona')">Como Funciona</a>
+          <a onclick="showPage('home'); scrollToId('pontos')">Onde Retirar</a>
+        </div>
+        <div class="footer-col">
+          <h4>Acesso</h4>
+          <a onclick="showPage('login')">Entrar</a>
+          <a onclick="showPage('cadastro')">Cadastrar Família</a>
+          <a onclick="showPage('escola')">Cadastrar Escola</a>
+        </div>
+      </div>
+      <hr class="footer-divider"/>
+      <div class="footer-bottom">
+        <span>© 2024 Do Prato ao Lar. Todos os direitos reservados.</span>
+        <span style="color:rgba(255,255,255,0.4)">Feito com 💚 pela comunidade</span>
+      </div>
+    </div>
+  </footer>
+</div><!-- /home -->
+
+
+<!-- ═══════════════ SOBRE O PROJETO ═══════════════ -->
+<div class="page" id="page-projeto">
+  <div class="projeto-page">
+    <div class="projeto-inner">
+      <div class="projeto-header">
+        <div class="section-eyebrow" style="display:inline-block">Conheça a Iniciativa</div>
+        <h2 class="section-title" style="margin-top:0.4rem">Sobre o Projeto Do Prato ao Lar</h2>
+        <p style="color:var(--gray-text);font-size:0.95rem;margin-top:0.5rem;line-height:1.7">Entenda o que é, como surgiu, quem pode participar e qual é o impacto esperado do programa.</p>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>🌿 O que é o Do Prato ao Lar?</h3>
+        <p>O <strong>Do Prato ao Lar</strong> é uma iniciativa social que tem como objetivo aproveitar os alimentos preparados nas escolas públicas que não foram consumidos durante o horário de refeição, transformando-os em marmitas para serem distribuídas a alunos em situação de vulnerabilidade social.</p>
+        <p>A proposta é simples: o que seria descartado se torna alimento com dignidade para quem precisa — e tudo acontece dentro da própria escola, sem intermediários.</p>
+        <div class="projeto-highlight">
+          <p>🏫 A comida é fornecida <strong>exclusivamente pela escola</strong> e destinada somente a <strong>alunos matriculados naquela instituição</strong> que estejam em situação de vulnerabilidade social comprovada.</p>
+        </div>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>⚖️ Situação Legal</h3>
+        <p>Este site será <strong>oficialmente liberado e ativado</strong> somente após a aprovação e entrada em vigor do <strong>Projeto de Lei (PL)</strong> responsável pela regulamentação da iniciativa.</p>
+        <p>Enquanto isso, famílias e escolas já podem realizar o <strong>pré-cadastro</strong>, que será ativado automaticamente quando o projeto entrar em vigor.</p>
+        <div class="projeto-highlight">
+          <p>📋 Os cadastros realizados agora ficam salvos e serão ativados assim que houver aprovação legal. Nenhum dado será perdido.</p>
+        </div>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>👨‍👩‍👧 Quem pode receber as marmitas?</h3>
+        <p>As marmitas são destinadas <strong>exclusivamente a alunos matriculados</strong> nas escolas participantes do programa que se enquadrem nos critérios de vulnerabilidade social definidos pela equipe escolar e pelos órgãos reguladores.</p>
+        <p>O responsável pelo aluno deve realizar o cadastro neste site. A elegibilidade será avaliada e confirmada pela equipe da escola após análise do cadastro.</p>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>🏫 Como as escolas participam?</h3>
+        <p>As escolas interessadas em participar do programa devem realizar o <strong>cadastro institucional</strong> neste site, informando os dados básicos da instituição e o responsável pelo programa dentro da escola.</p>
+        <p>Após o cadastro, a escola receberá orientações sobre como separar as refeições adequadas para consumo, embalar as marmitas e organizar a distribuição aos alunos cadastrados.</p>
+        <div style="margin-top:1.5rem">
+          <button class="btn-primary" onclick="showPage('escola')" style="font-size:0.9rem">🏫 Cadastrar minha escola →</button>
+        </div>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>🍱 Como funciona na prática?</h3>
+        <p><strong>1. Separação:</strong> Ao final do horário de refeição, as sobras adequadas para consumo são avaliadas e separadas com todos os cuidados higiênico-sanitários.</p>
+        <p><strong>2. Embalagem:</strong> As refeições são acondicionadas em marmitas identificadas, respeitando normas de conservação e segurança alimentar.</p>
+        <p><strong>3. Distribuição:</strong> As marmitas são entregues diretamente aos alunos cadastrados, ou retiradas por seus responsáveis na escola.</p>
+        <p><strong>4. Retirada:</strong> A retirada ocorre <strong>apenas na escola do aluno</strong> ou, quando necessário, em escola vizinha da rede — nunca em outros locais.</p>
+      </div>
+
+      <div style="text-align:center; margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+        <button class="btn-primary" onclick="showPage('cadastro')">🍽️ Cadastrar minha família</button>
+        <button class="btn-secondary" onclick="showPage('home')">← Voltar ao início</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /projeto -->
+
+
+<!-- ═══════════════ LOGIN PAGE ═══════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <img src="OIP.jpg" alt="Do Prato ao Lar" style="height:90px;width:90px;object-fit:cover;border-radius:50%;border:3px solid var(--sage);margin:0 auto 0.8rem;display:block;box-shadow:0 4px 16px rgba(94,140,97,0.25);"/>
+        <h2>Bem-vindo de volta</h2>
+        <p>Acesse sua conta do Do Prato ao Lar</p>
+      </div>
+      <div class="form-group">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" oninput="validateField(this,'email')"/>
+        <div class="field-error" id="login-email-err">Por favor, insira um e-mail válido.</div>
+      </div>
+      <div class="form-group">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" placeholder="••••••••" oninput="validateField(this,'password')"/>
+        <div class="field-error" id="login-senha-err">A senha deve ter pelo menos 6 caracteres.</div>
+      </div>
+      <div style="text-align:right;margin:-0.5rem 0 1rem">
+        <a onclick="showToast('Um link de redefinição será enviado ao seu e-mail.')" style="font-size:0.82rem;color:var(--orange);cursor:pointer;font-weight:600">Esqueci minha senha</a>
+      </div>
+      <button class="btn-full btn-sage" onclick="handleLogin()">Entrar</button>
+      <div class="auth-divider">ou</div>
+      <button class="btn-outline-sage" onclick="showPage('cadastro')">Cadastrar família</button>
+      <button class="btn-outline-sage" onclick="showPage('escola')" style="margin-top:0.6rem; border-color:var(--orange); color:var(--orange)" onmouseover="this.style.background='var(--orange)';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='var(--orange)'">🏫 Cadastrar escola</button>
+      <div class="auth-note">🔒 Acesso restrito a famílias e escolas cadastradas.</div>
+      <div class="auth-link-row" style="margin-top:1.5rem"><a onclick="showPage('home')">← Voltar para o início</a></div>
+    </div>
+  </div>
+</div><!-- /login -->
+
+
+<!-- ═══════════════ CADASTRO FAMÍLIA ═══════════════ -->
+<div class="page" id="page-cadastro">
+  <div class="cadastro-page">
+    <div class="cadastro-inner">
+      <div class="cadastro-header">
+        <div class="section-eyebrow" style="display:inline-block">Pré-cadastro — Família</div>
+        <h2 class="section-title" style="margin-top:0.4rem">Cadastre o aluno no programa</h2>
+        <p style="color:var(--gray-text);font-size:0.92rem;margin-top:0.5rem">As marmitas são fornecidas <strong>exclusivamente pela escola</strong> e destinadas a <strong>alunos em situação de vulnerabilidade</strong>. Preencha os dados para entrar na lista.</p>
+      </div>
+
+      <div class="cadastro-card">
+        <div class="success-msg" id="cadastro-success">
+          <div class="success-icon">🎉</div>
+          <h3>Pré-cadastro realizado!</h3>
+          <p>Sua família foi registrada com sucesso. Você receberá uma notificação assim que o projeto entrar em vigor e as distribuições começarem.</p>
+          <button class="btn-full btn-sage" style="margin-top:2rem" onclick="showPage('home')">Voltar ao início</button>
+        </div>
+
+        <div id="cadastro-form">
+          <div class="form-section-title">Dados do Responsável</div>
+          <div class="form-group">
+            <label>Nome completo do responsável *</label>
+            <input type="text" id="cad-nome" placeholder="Maria Silva Santos"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>CPF *</label>
+              <input type="text" id="cad-cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)"/>
+            </div>
+            <div class="form-group">
+              <label>Telefone / WhatsApp *</label>
+              <input type="tel" id="cad-tel" placeholder="(00) 00000-0000" maxlength="15" oninput="maskPhone(this)"/>
+            </div>
+          </div>
+                    <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" id="cad-email" placeholder="seu@email.com"/>
+          </div>
+
+          <div class="form-section-title">Dados do Aluno</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome completo do aluno *</label>
+              <input type="text" id="cad-aluno" placeholder="João Silva Santos"/>
+            </div>
+            <div class="form-group">
+              <label>Ano / Série *</label>
+              <select id="cad-serie">
+                <option value="">Selecione</option>
+                <option>1º ano – Fundamental I</option>
+                <option>2º ano – Fundamental I</option>
+                <option>3º ano – Fundamental I</option>
+                <option>4º ano – Fundamental I</option>
+                <option>5º ano – Fundamental I</option>
+                <option>6º ano – Fundamental II</option>
+                <option>7º ano – Fundamental II</option>
+                <option>8º ano – Fundamental II</option>
+                <option>9º ano – Fundamental II</option>
+                <option>1º ano – Ensino Médio</option>
+                <option>2º ano – Ensino Médio</option>
+                <option>3º ano – Ensino Médio</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nome da escola *</label>
+            <input type="text" id="cad-escola" placeholder="Ex: E.E. Prof. João da Silva"/>
+          </div>
+
+          <div class="form-section-title">Endereço</div>
+          <div class="form-group">
+            <label>Rua e número *</label>
+            <input type="text" id="cad-rua" placeholder="Rua das Flores, 123"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bairro *</label>
+              <input type="text" id="cad-bairro" placeholder="Nome do bairro"/>
+            </div>
+            <div class="form-group">
+              <label>CEP *</label>
+              <input type="text" id="cad-cep" placeholder="00000-000" maxlength="9" oninput="maskCEP(this)"/>
+            </div>
+          </div>
+
+          <div class="form-section-title">Dados da Família</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pessoas na família *</label>
+              <select id="cad-pessoas">
+                <option value="">Selecione</option>
+                <option>1 pessoa</option><option>2 pessoas</option><option>3 pessoas</option>
+                <option>4 pessoas</option><option>5 pessoas</option><option>6 ou mais</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Crianças (0–12 anos)</label>
+              <select id="cad-criancas">
+                <option value="">Selecione</option>
+                <option>Nenhuma</option><option>1 criança</option><option>2 crianças</option>
+                <option>3 crianças</option><option>4 ou mais</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Local de retirada preferido *</label>
+            <select id="cad-ponto">
+              <option value="">Selecione</option>
+              <option>Escola do aluno (retirada direta)</option>
+              <option>Escola vizinha da rede municipal</option>
+              <option>Escola vizinha da rede estadual</option>
+            </select>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="cad-notif"/>
+            <label for="cad-notif">Autorizo o recebimento de notificações sobre novas distribuições de marmitas pelo programa Do Prato ao Lar.</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="cad-termos"/>
+            <label for="cad-termos">Declaro que as informações fornecidas são verdadeiras e concordo com os termos do programa. *</label>
+          </div>
+
+          <button class="btn-full btn-sage" onclick="handleCadastro()" style="margin-top:1.8rem">🍽️ Fazer Pré-Cadastro</button>
+
+          <div style="margin-top:1.2rem;padding:1rem;background:rgba(94,140,97,0.08);border-radius:10px;border-left:3px solid var(--sage)">
+            <p style="font-size:0.8rem;color:var(--navy);font-weight:600;margin-bottom:0.3rem">⚠️ Critério de elegibilidade</p>
+            <p style="font-size:0.78rem;color:var(--gray-text);line-height:1.6">As marmitas são fornecidas <strong>exclusivamente pela escola</strong> e destinadas a <strong>alunos matriculados em situação de vulnerabilidade social</strong>. O cadastro está sujeito à análise e aprovação pela equipe escolar.</p>
+          </div>
+
+          <p style="text-align:center;font-size:0.78rem;color:var(--gray-text);margin-top:1rem">Seu cadastro será ativado automaticamente quando o projeto entrar em vigor.</p>
+          <div class="auth-link-row">Já tem conta? <a onclick="showPage('login')">Entrar</a> &nbsp;·&nbsp; <a onclick="showPage('home')">← Início</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /cadastro família -->
+
+
+<!-- ═══════════════ CADASTRO ESCOLA ═══════════════ -->
+<div class="page" id="page-escola">
+  <div class="cadastro-page">
+    <div class="cadastro-inner">
+      <div class="cadastro-header">
+        <div class="escola-badge">🏫 Cadastro Institucional</div>
+        <h2 class="section-title" style="margin-top:0.4rem">Cadastre sua escola no programa</h2>
+        <p style="color:var(--gray-text);font-size:0.92rem;margin-top:0.5rem">Escolas que desejam participar do Do Prato ao Lar devem realizar o cadastro abaixo. Após análise, a instituição receberá orientações para iniciar a distribuição.</p>
+      </div>
+
+      <div class="escola-info-box">
+        <p>🍱 Ao se cadastrar, sua escola manifesta interesse em <strong>doar o excedente alimentar</strong> das refeições preparadas para alunos em situação de vulnerabilidade matriculados na própria instituição. A participação é <strong>voluntária e gratuita</strong>.</p>
+      </div>
+
+      <div class="cadastro-card">
+        <div class="success-msg" id="escola-success">
+          <div class="success-icon">🏫✅</div>
+          <h3>Escola cadastrada com sucesso!</h3>
+          <p>O cadastro da sua escola foi recebido. Em breve a equipe do programa entrará em contato com o responsável informado para dar continuidade ao processo.</p>
+          <button class="btn-full btn-orange" style="margin-top:2rem" onclick="showPage('home')">Voltar ao início</button>
+        </div>
+
+        <div id="escola-form">
+          <div class="form-section-title">Dados da Escola</div>
+          <div class="form-group">
+            <label>Nome completo da escola *</label>
+            <input type="text" id="esc-nome" placeholder="Ex: E.E. Prof. João da Silva"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>CNPJ *</label>
+              <input type="text" id="esc-cnpj" placeholder="00.000.000/0000-00" maxlength="18" oninput="maskCNPJ(this)"/>
+            </div>
+            <div class="form-group">
+              <label>Tipo de rede *</label>
+              <select id="esc-rede">
+                <option value="">Selecione</option>
+                <option>Municipal</option>
+                <option>Estadual</option>
+                <option>Federal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">Endereço da Escola</div>
+          <div class="form-group">
+            <label>Rua e número *</label>
+            <input type="text" id="esc-rua" placeholder="Av. Principal, 456"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bairro *</label>
+              <input type="text" id="esc-bairro" placeholder="Nome do bairro"/>
+            </div>
+            <div class="form-group">
+              <label>CEP *</label>
+              <input type="text" id="esc-cep" placeholder="00000-000" maxlength="9" oninput="maskCEP(this)"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cidade *</label>
+              <input type="text" id="esc-cidade" placeholder="Nome da cidade"/>
+            </div>
+            <div class="form-group">
+              <label>Estado *</label>
+              <select id="esc-estado">
+                <option value="">UF</option>
+                <option>AC</option><option>AL</option><option>AM</option><option>AP</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MG</option><option>MS</option>
+                <option>MT</option><option>PA</option><option>PB</option><option>PE</option>
+                <option>PI</option><option>PR</option><option>RJ</option><option>RN</option>
+                <option>RO</option><option>RR</option><option>RS</option><option>SC</option>
+                <option>SE</option><option>SP</option><option>TO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">Responsável pelo Programa</div>
+          <div class="form-group">
+            <label>Nome do responsável *</label>
+            <input type="text" id="esc-resp" placeholder="Nome do diretor(a) ou coordenador(a)"/>
+          </div>
+          <div class="form-row">
+                        <div class="form-group">
+              <label>E-mail institucional *</label>
+              <input type="email" id="esc-email" placeholder="escola@email.com"/>
+            </div>
+            <div class="form-group">
+              <label>Telefone *</label>
+              <input type="tel" id="esc-tel" placeholder="(00) 0000-0000" maxlength="15" oninput="maskPhone(this)"/>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="esc-termos"/>
+            <label for="esc-termos">Declaro que sou responsável autorizado pela instituição e que as informações fornecidas são verdadeiras. Concordo com a participação da escola no programa Do Prato ao Lar. *</label>
+          </div>
+
+          <button class="btn-full btn-orange" onclick="handleEscolaCadastro()" style="margin-top:1.8rem">🏫 Cadastrar Escola no Programa</button>
+
+          <div style="margin-top:1.2rem;padding:1rem;background:rgba(244,162,97,0.08);border-radius:10px;border-left:3px solid var(--orange)">
+            <p style="font-size:0.8rem;color:var(--navy);font-weight:600;margin-bottom:0.3rem">📋 Próximos passos</p>
+            <p style="font-size:0.78rem;color:var(--gray-text);line-height:1.6">Após o cadastro, a equipe do programa entrará em contato com o responsável informado para validar a participação e enviar o protocolo de distribuição alimentar.</p>
+          </div>
+
+          <div class="auth-link-row" style="margin-top:1.2rem"><a onclick="showPage('home')">← Voltar ao início</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /cadastro escola -->
+<script src="main.js"></script>
+
+<!-- ═══════════════ LOGIN PAINEL ESCOLA ═══════════════ -->
+<div class="page" id="page-painel-login">
+  <div class="painel-login-wrap">
+    <div class="painel-login-card">
+      <div style="text-align:center;margin-bottom:0.5rem">
+        <img src="OIP.jpg" alt="Do Prato ao Lar" style="height:75px;width:75px;object-fit:cover;border-radius:50%;border:3px solid var(--sage);display:inline-block;box-shadow:0 4px 16px rgba(94,140,97,0.25);"/>
+      </div>
+      <div class="lock-icon" style="font-size:1.5rem;text-align:center">🔐</div>
+      <h2>Painel da Escola</h2>
+      <p>Acesso restrito à instituição cadastrada no programa.</p>
+      <div class="form-group">
+        <label>Usuário</label>
+        <input type="email" id="painel-user" placeholder="escola@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="painel-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginPainel()"/>
+      </div>
+      <div class="login-error" id="painel-login-error">❌ Usuário ou senha incorretos.</div>
+      <button class="btn-full btn-sage" onclick="loginPainel()" style="margin-top:1rem">Entrar no Painel</button>
+      <div class="auth-link-row" style="margin-top:1rem"><a onclick="showPage('home')">← Voltar ao site</a></div>
+      <div style="margin-top:1.5rem; padding:0.8rem; background:rgba(244,162,97,0.08); border-radius:8px; text-align:center">
+        <p style="font-size:0.75rem; color:var(--gray-text)">🧪 <strong>Versão Tester</strong> — Credenciais de acesso enviadas ao administrador.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAINEL ESCOLA ═══════════════ -->
+<div class="page" id="page-painel">
+  <div class="painel-header">
+    <h1 style="display:flex;align-items:center;gap:0.8rem">
+      <img src="OIP.jpg" alt="logo" style="height:40px;width:40px;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,0.3);background:var(--cream);"/>
+      Painel da Escola <span class="badge-tester">TESTER</span>
+    </h1>
+    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap">
+      <span style="color:rgba(255,255,255,0.6); font-size:0.82rem" id="painel-user-label"></span>
+      <button onclick="logoutPainel()" style="background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.2); padding:0.4rem 1rem; border-radius:8px; cursor:pointer; font-size:0.82rem; font-weight:600; transition:background 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">Sair</button>
+    </div>
+  </div>
+
+  <div class="painel-body">
+    <!-- Stats -->
+    <div class="painel-stats">
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-total">0</div>
+        <div class="ps-label">Total de distribuições</div>
+      </div>
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-ativas" style="color:var(--sage)">0</div>
+        <div class="ps-label">Disponíveis agora</div>
+      </div>
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-marmitas" style="color:var(--orange)">0</div>
+        <div class="ps-label">Marmitas ofertadas</div>
+      </div>
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-encerradas">0</div>
+        <div class="ps-label">Encerradas</div>
+      </div>
+    </div>
+
+    <!-- Formulário nova oferta -->
+    <div class="painel-section-title">➕ Nova Oferta de Marmitas</div>
+    <div class="marmita-form-card">
+      <div class="marmita-grid">
+        <div class="form-group">
+          <label>Refeição / Cardápio *</label>
+          <input type="text" id="m-cardapio" placeholder="Ex: Arroz, feijão, frango e salada"/>
+        </div>
+        <div class="form-group">
+          <label>Quantidade de marmitas *</label>
+          <input type="number" id="m-qtd" placeholder="Ex: 20" min="1" max="500"/>
+        </div>
+        <div class="form-group">
+          <label>Data de retirada *</label>
+          <input type="date" id="m-data"/>
+        </div>
+        <div class="form-group">
+          <label>Horário limite de retirada *</label>
+          <input type="time" id="m-hora"/>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:0.5rem">
+        <label>Observações (opcional)</label>
+        <input type="text" id="m-obs" placeholder="Ex: Contém glúten. Retirar na portaria."/>
+      </div>
+      <div class="form-group">
+        <label>Dias de distribuição</label>
+        <div class="dias-grid">
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Dom">Dom</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Seg">Seg</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Ter">Ter</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Qua">Qua</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Qui">Qui</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Sex">Sex</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Sáb">Sáb</div>
+        </div>
+      </div>
+      <button class="btn-full btn-orange" onclick="adicionarMarmita()" style="margin-top:1.2rem">🍱 Publicar Oferta de Marmitas</button>
+    </div>
+
+    <!-- Lista de ofertas -->
+    <div class="painel-section-title">📋 Ofertas Publicadas</div>
+    <div class="marmita-lista">
+      <div id="marmita-lista-inner">
+        <div class="empty-state">
+          <div class="empty-icon">🍱</div>
+          <p>Nenhuma oferta publicada ainda.<br>Use o formulário acima para adicionar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
